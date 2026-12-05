@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Note App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app-container">
+        <header class="app-header">
+            <h1>Quick Notes</h1>
+            <p>Jot down ideas, reminders, and tasks in seconds.</p>
+        </header>
+
+        <!-- Note Input Card -->
+        <section class="card composer-card" aria-label="Create a note">
+            <form id="note-form" novalidate>
+                <label for="note-input" class="input-label">New Note</label>
+                <textarea
+                    id="note-input"
+                    name="content"
+                    rows="4"
+                    maxlength="1000"
+                    placeholder="Write your note here..."
+                    required
+                ></textarea>
+
+                <div class="composer-footer">
+                    <span id="char-count" class="char-count">0 / 1000</span>
+                    <button type="submit" id="save-btn" class="save-btn">Save Note</button>
+                </div>
+
+                <!-- Feedback message (success or validation error) -->
+                <div id="status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+            </form>
+        </section>
+
+        <!-- Saved Notes List -->
+        <section class="card notes-section" aria-label="Saved notes">
+            <div class="notes-header">
+                <h2>Saved Notes</h2>
+                <span id="notes-count" class="notes-count">0</span>
+            </div>
+
+            <p id="empty-state" class="empty-state">No notes yet. Write your first note above!</p>
+            <ul id="notes-list" class="notes-list"></ul>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
